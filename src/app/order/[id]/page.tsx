@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CheckCircle2, MessageCircle } from "lucide-react";
+import Link from "next/link";
 import { read } from "@/lib/db";
-import { formatIDR, PANELS, SOFTWARES } from "@/lib/pricing";
+import { formatIDR, getTier, PANELS, SOFTWARES } from "@/lib/pricing";
 import { PageHero } from "@/components/site/page-hero";
 import { Badge, ButtonLink, Card } from "@/components/ui";
 import { formatDateTime } from "@/lib/utils";
@@ -25,14 +26,13 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   const region = db.regions.find((r) => r.id === c.region);
   const software = SOFTWARES.find((s) => s.id === c.software)?.label ?? String(c.software);
   const panel = PANELS.find((p) => p.id === c.panel)?.label ?? String(c.panel);
+  const tier = getTier(String(c.tier));
 
   const rows: [string, string][] = [
+    ["Paket", `${tier.label} — ${tier.cpuName}`],
     ["CPU", `${c.cpu} vCore`],
-    ["RAM", `${c.ram} GB DDR5`],
-    ["SSD", `${c.ssd} GB`],
-    ["NVMe", c.nvme ? `${c.nvme} GB` : "—"],
-    ["HDD", c.hdd ? `${c.hdd} GB` : "—"],
-    ["Bandwidth", `${c.bandwidth} TB`],
+    ["RAM", `${c.ram} GB`],
+    ["Penyimpanan", `${c.storage} GB`],
     ["Region", `${region?.flag ?? ""} ${region?.name ?? c.region}`],
     ["Sistem Operasi", String(c.os)],
     ["Software", software],
@@ -143,6 +143,23 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
               Lihat Riwayat Pesanan
             </ButtonLink>
           </div>
+
+          <p className="mt-5 text-xs leading-relaxed text-[#8d83ad]">
+            Dengan melanjutkan pembayaran, Anda menyetujui{" "}
+            <Link href="/legal/terms" className="font-bold text-[#c084fc] underline">
+              Terms of Service
+            </Link>
+            ,{" "}
+            <Link href="/legal/refund" className="font-bold text-[#c084fc] underline">
+              Refund Policy
+            </Link>
+            , dan{" "}
+            <Link href="/legal/sla" className="font-bold text-[#c084fc] underline">
+              SLA
+            </Link>{" "}
+            WangStore — termasuk bahwa pembelian bersifat final dan kompensasi hanya berlaku bila kegagalan berasal
+            dari pihak kami.
+          </p>
         </Card>
       </section>
     </>

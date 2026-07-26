@@ -24,10 +24,7 @@ export interface PriceFormula {
   base: number;
   perCore: number;
   perGbRam: number;
-  perGbSsd: number;
-  perGbNvme: number;
-  perGbHdd: number;
-  perTbBandwidth: number;
+  perGbStorage: number;
   dedicatedIp: number;
   perExtraPort: number;
   backup: number;

@@ -11,10 +11,7 @@ const LABELS: Record<keyof Omit<PriceFormula, "currency">, string> = {
   base: "Biaya dasar platform",
   perCore: "Per vCore CPU",
   perGbRam: "Per GB RAM",
-  perGbSsd: "Per GB SSD",
-  perGbNvme: "Per GB NVMe",
-  perGbHdd: "Per GB HDD",
-  perTbBandwidth: "Per TB bandwidth",
+  perGbStorage: "Per GB penyimpanan",
   dedicatedIp: "Dedicated IPv4",
   perExtraPort: "Per port tambahan",
   backup: "Automatic backup",
@@ -30,7 +27,9 @@ export function PriceFormulaModule({ initial }: { initial: PriceFormula }) {
   const [message, setMessage] = useState<{ tone: "ok" | "err"; text: string } | null>(null);
 
   const minimalRegions = [{ id: "id", name: "Indonesia", flag: "", city: "", latencyMs: 0, priceMultiplier: 1, enabled: true }];
-  const preview = computeQuote(DEFAULT_CONFIG, formula, minimalRegions);
+  // Pratinjau harga dasar paket Low tanpa add-on, agar angka yang tampil sama
+  // dengan batas minimum yang dijelaskan di atas.
+  const preview = computeQuote({ ...DEFAULT_CONFIG, panel: "none", backup: false }, formula, minimalRegions);
 
   async function save() {
     setSaving(true);
@@ -55,8 +54,10 @@ export function PriceFormulaModule({ initial }: { initial: PriceFormula }) {
       <Card>
         <h1 className="font-[family-name:var(--font-display)] text-2xl font-black">Formula Harga</h1>
         <p className="mt-1 text-sm text-[#a99fc8]">
-          Semua harga di Server Builder dihitung dari komponen berikut, dikalikan pengali region dan dibulatkan ke
-          kelipatan Rp500 dengan batas minimum Rp45.000 per bulan.
+          Komponen formula di bawah <strong className="text-[#cdc3ea]">hanya berlaku untuk paket Low</strong> yang
+          bebas diracik: hasilnya dikalikan pengali region, dibulatkan ke kelipatan Rp500, dengan batas minimum
+          Rp45.000 per bulan. Paket <strong className="text-[#cdc3ea]">High</strong> memakai harga tetap per paket
+          dari katalog dan tidak terpengaruh formula maupun pengali region. Add-on berlaku untuk semua paket.
         </p>
         {message ? (
           <p
@@ -71,7 +72,7 @@ export function PriceFormulaModule({ initial }: { initial: PriceFormula }) {
       </Card>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <Stat label="Konfigurasi minimum" value={formatIDR(preview.monthly)} sub="2 core / 4 GB / 20 GB SSD" />
+        <Stat label="Minimum paket Low" value={formatIDR(preview.monthly)} sub="2 core / 4 GB / 20 GB" />
         <Stat label="Mata uang" value={formula.currency} sub="format Rupiah" />
         <Stat label="Komponen" value={String(Object.keys(LABELS).length)} sub="dapat disesuaikan" />
       </div>

@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Infrastruktur",
   description:
-    "Hardware, jaringan, keamanan, dan observability WangStore: Ryzen 9 & EPYC, NVMe Gen4 RAID-10, uplink hingga 40 Gbps ter-filter di lima region.",
+    "Hardware, jaringan, keamanan, dan observability WangStore: Xeon E5-2690 v4, Xeon Gold 6138, dan Ryzen 9 9950X dengan penyimpanan SSD dan jaringan ter-filter di lima region.",
   alternates: { canonical: siteUrl("/infrastructure") },
   openGraph: { title: "Infrastruktur WangStore", url: siteUrl("/infrastructure") },
 };
@@ -21,9 +21,9 @@ const PILLARS = [
     icon: Server,
     title: "Compute",
     items: [
-      "AMD Ryzen 9 7950X / 7950X3D untuk beban single-thread Minecraft",
-      "AMD EPYC Genoa untuk node densitas tinggi dan VPS",
-      "DDR5 ECC 128–256 GB per node",
+      "AMD Ryzen 9 9950X untuk paket High — clock single-thread tertinggi di armada kami",
+      "Intel Xeon E5-2690 v4 untuk paket Low yang bebas diracik",
+      "Intel Xeon Gold 6138 untuk paket Medium yang sedang disiapkan",
       "Rasio overcommit CPU dijaga maksimal 1:3, RAM tanpa overcommit",
     ],
   },
@@ -31,9 +31,9 @@ const PILLARS = [
     icon: Database,
     title: "Storage",
     items: [
-      "NVMe Gen4 enterprise dalam RAID-10 (redundansi + IOPS)",
-      "SSD SATA enterprise untuk tier ekonomis",
-      "HDD 7200 RPM untuk arsip dan backup dingin",
+      "SSD NVMe enterprise pada node paket High",
+      "SSD enterprise RAID-10 pada node paket Low (redundansi + IOPS)",
+      "Satu kolom penyimpanan — tanpa pemisahan tier disk yang membingungkan",
       "Snapshot harian terenkripsi AES-256 ke lokasi terpisah",
     ],
   },
@@ -41,7 +41,7 @@ const PILLARS = [
     icon: Cable,
     title: "Jaringan",
     items: [
-      "Uplink 10–40 Gbps per node dengan multi-transit",
+      "Uplink ter-filter multi-transit tanpa kuota bandwidth (fair-use)",
       "Peering langsung ke IIX/JKT-IX untuk trafik domestik",
       "Anycast DNS dengan failover otomatis",
       "Rute latensi rendah Jakarta–Singapura–Tokyo",

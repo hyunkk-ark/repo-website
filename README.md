@@ -56,9 +56,10 @@ Tidak ada paket kaku. Setiap sumber daya dipilih terpisah dan harga dihitung ula
 
 | Kategori | Opsi |
 | --- | --- |
-| Compute | CPU 2–32 vCore, RAM 4–256 GB |
-| Storage | SSD, NVMe Gen4, HDD (masing-masing terpisah) |
-| Jaringan | Bandwidth 1–100 TB, dedicated IPv4, port tambahan |
+| Kelas prosesor | Low (Xeon E5-2690 v4) · Medium (Xeon Gold 6138, *ongoing*) · High (Ryzen 9 9950X) |
+| Compute | Paket Low: CPU 2–16 vCore, RAM 4–32 GB (bebas diracik) |
+| Storage | Satu kolom penyimpanan SSD 20–500 GB pada paket Low |
+| Jaringan | Tanpa kuota bandwidth (fair-use), dedicated IPv4, port tambahan |
 | Sistem | Ubuntu, Debian, AlmaLinux, Rocky Linux, Windows Server |
 | Runtime | Java 8/11/17/21, Minecraft 1.8.9–1.21.4 |
 | Software | Paper, Purpur, Fabric, Forge, NeoForge, Vanilla, Velocity, Waterfall |
@@ -229,16 +230,18 @@ Salin `.env.example` menjadi `.env`. Variabel terpenting:
 Harga dihitung dari komponen yang seluruhnya dapat disunting di **Dashboard → Formula Harga**:
 
 ```
+# Paket Low (bebas diracik)
 subtotal  = base
           + cpu        × perCore
           + ram        × perGbRam
-          + ssd        × perGbSsd
-          + nvme       × perGbNvme
-          + hdd        × perGbHdd
-          + bandwidth  × perTbBandwidth
-          + add-on (panel, dedicated IP, port, backup, priority, DDoS)
+          + storage    × perGbStorage
 
-bulanan   = max(45.000, round(subtotal × pengaliRegion / 500) × 500)
+bulanan   = max(45.000, round(subtotal × pengaliRegion / 500) × 500) + add-on
+
+# Paket High (harga tetap per paket, tanpa pengali region)
+bulanan   = hargaPaket + add-on
+
+# Berlaku untuk semua paket
 total     = bulanan × bulanSiklus × (1 − diskonSiklus) − diskonKupon
 ```
 

@@ -25,8 +25,8 @@ export function seedDatabase(): Database {
       mascot: "/brand/mascot.svg",
       heroTitle: "Build Your Own Server.",
       heroSubtitle:
-        "Tanpa paket kaku. Racik CPU, RAM, NVMe, region, dan panel sesuai kebutuhan komunitasmu — harga dihitung realtime, server aktif dalam hitungan menit.",
-      heroBadge: "Anti-DDoS • NVMe Gen4 • Uptime 99.9%",
+        "Tiga kelas prosesor, satu standar performa. Racik sendiri paket Low berbasis Xeon E5, atau ambil paket tetap Ryzen 9 9950X — harga dihitung realtime, server aktif dalam hitungan menit.",
+      heroBadge: "Anti-DDoS • Xeon E5 & Ryzen 9 • Uptime 99.9%",
       footerText:
         "WangStore — infrastruktur hosting untuk kreator, komunitas, dan developer Indonesia.",
       maintenance: false,
@@ -51,7 +51,7 @@ export function seedDatabase(): Database {
       legal: {
         terms: {
           title: "Terms of Service",
-          updatedAt: "2026-01-02",
+          updatedAt: "2026-07-26",
           body: `## 1. Penerimaan Ketentuan
 Dengan memesan, mengakses, atau menggunakan layanan WangStore ("Layanan"), Anda menyetujui Ketentuan Layanan ini. Jika Anda tidak setuju, jangan gunakan Layanan.
 
@@ -64,13 +64,18 @@ Anda bertanggung jawab menjaga kredensial akun dan seluruh aktivitas di dalamnya
 ## 4. Pembayaran
 Layanan ditagih bulanan di muka dalam Rupiah. Keterlambatan lebih dari 3 hari menyebabkan suspensi, dan lebih dari 14 hari menyebabkan terminasi beserta penghapusan data.
 
-## 5. Penggunaan yang Dilarang
+## 5. Pembelian Bersifat Final
+Seluruh pembayaran bersifat final dan tidak dapat dikembalikan. Dengan menyelesaikan pemesanan, Anda menyatakan telah memahami dan menyetujui spesifikasi yang Anda pilih sendiri pada Server Builder.
+
+Kesalahan pemilihan spesifikasi, perubahan pikiran, pembatalan proyek, maupun ketidakmampuan teknis dalam mengelola layanan sepenuhnya menjadi tanggung jawab pelanggan dan tidak menimbulkan hak refund. Kompensasi hanya berlaku bila kegagalan berasal dari pihak WangStore sebagaimana diatur pada Refund Policy dan SLA.
+
+## 6. Penggunaan yang Dilarang
 Lihat Acceptable Use Policy. Pelanggaran berat dapat berakibat terminasi tanpa refund.
 
-## 6. Batasan Tanggung Jawab
-Tanggung jawab WangStore dibatasi maksimal sebesar biaya layanan satu bulan terakhir untuk layanan yang terdampak.
+## 7. Batasan Tanggung Jawab
+Tanggung jawab WangStore dibatasi maksimal sebesar biaya layanan satu bulan terakhir untuk layanan yang terdampak. WangStore tidak menanggung kehilangan keuntungan, kehilangan peluang usaha, maupun kehilangan data yang timbul akibat kelalaian pelanggan — termasuk tidak mengaktifkan add-on backup dan tidak menyimpan salinan data secara mandiri.
 
-## 7. Perubahan
+## 8. Perubahan
 Ketentuan dapat diperbarui; perubahan material diumumkan minimal 14 hari sebelumnya melalui email dan halaman Announcement.`,
         },
         privacy: {
@@ -96,22 +101,48 @@ Enkripsi TLS 1.3 in-transit, hashing bcrypt untuk kata sandi, kontrol akses berb
         },
         refund: {
           title: "Refund Policy",
-          updatedAt: "2026-01-02",
-          body: `## Garansi 7 Hari
-Layanan Minecraft Hosting dan VPS baru dapat direfund penuh dalam 7 hari pertama bila layanan tidak sesuai spesifikasi yang dijanjikan.
+          updatedAt: "2026-07-26",
+          body: `## Semua Pembelian Bersifat Final
+WangStore tidak menyediakan garansi coba-coba dalam bentuk apa pun. Begitu pesanan diselesaikan dan pembayaran diterima, transaksi bersifat final. Tidak ada pengembalian dana karena pelanggan berubah pikiran, salah memilih spesifikasi, atau tidak jadi menggunakan layanan.
 
-## Tidak Dapat Direfund
-Dedicated Server, biaya setup khusus, dedicated IP, lisensi pihak ketiga, dan akun yang diterminasi karena pelanggaran AUP.
+Karena itu kami membuka konsultasi **gratis dan tanpa kewajiban** sebelum Anda membayar. Hubungi kami lewat WhatsApp, Discord, atau tiket dukungan untuk memastikan spesifikasi, region, dan software yang Anda pilih benar-benar sesuai kebutuhan.
+
+## Yang Menjadi Tanggung Jawab Pelanggan
+Kondisi berikut tidak mendapatkan pengembalian dana maupun kompensasi:
+
+- Salah memilih spesifikasi, region, sistem operasi, panel, atau versi software
+- Berubah pikiran, proyek dibatalkan, atau komunitas tidak jadi berjalan
+- Kurangnya pengetahuan teknis untuk mengelola server, plugin, atau modpack
+- Performa turun akibat konfigurasi, plugin, mod, atau skrip yang dipasang sendiri
+- Kehilangan data karena kelalaian sendiri, termasuk tidak mengaktifkan add-on backup
+- Akun disuspensi atau diterminasi karena melanggar Acceptable Use Policy
+- Layanan tidak digunakan atau terbengkalai selama masa aktif
+- Kendala pada perangkat, jaringan, atau koneksi internet pelanggan
+
+## Kompensasi Bila Kesalahan Ada di Pihak Kami
+Kompensasi hanya diberikan bila kegagalan berasal dari sisi WangStore:
+
+| Kondisi | Kompensasi |
+| --- | --- |
+| Server tidak pernah berhasil diaktifkan | Refund penuh atau penggantian layanan |
+| Spesifikasi tidak sesuai pesanan dan tidak dapat kami perbaiki | Refund selisih atau penyesuaian layanan |
+| Uptime bulanan di bawah target SLA | Kredit layanan sesuai tabel SLA |
+| Kehilangan data akibat kegagalan infrastruktur kami | Pemulihan dari backup dan kredit layanan |
+
+Bentuk kompensasi **default adalah kredit layanan** yang dipotong langsung pada tagihan berikutnya. Refund tunai hanya diberikan bila layanan sama sekali tidak dapat kami sediakan.
+
+## Tidak Dapat Dikompensasi
+Biaya setup khusus yang sudah dikerjakan, dedicated IP yang sudah dialokasikan, lisensi pihak ketiga, pemeliharaan terjadwal yang sudah diumumkan sebelumnya, gangguan jaringan pihak ketiga di luar kendali kami, serta keadaan kahar (force majeure).
 
 ## Prorata
-Upgrade dihitung prorata; downgrade berlaku pada siklus tagihan berikutnya.
+Upgrade dihitung prorata dan langsung berlaku pada siklus berjalan. Downgrade berlaku pada siklus tagihan berikutnya tanpa pengembalian selisih siklus yang sedang berjalan.
 
-## Proses
-Ajukan lewat tiket dukungan. Verifikasi maksimal 3 hari kerja, dana kembali 5–14 hari kerja tergantung metode pembayaran.`,
+## Cara Mengajukan
+Ajukan melalui tiket dukungan maksimal **14 hari** setelah kejadian, sertakan ID pesanan, waktu kejadian, dan bukti pendukung. Verifikasi kami selesaikan maksimal 3 hari kerja. Kredit layanan diterapkan pada tagihan berikutnya; refund tunai (bila berlaku) diproses 5–14 hari kerja tergantung metode pembayaran.`,
         },
         sla: {
           title: "Service Level Agreement",
-          updatedAt: "2026-01-02",
+          updatedAt: "2026-07-26",
           body: `## Komitmen Uptime
 Network & power uptime bulanan 99.9% untuk seluruh node produksi (tidak termasuk pemeliharaan terjadwal yang diumumkan minimal 48 jam sebelumnya).
 
@@ -121,6 +152,18 @@ Network & power uptime bulanan 99.9% untuk seluruh node produksi (tidak termasuk
 | 99.0% – 99.89% | 10% |
 | 95.0% – 98.99% | 25% |
 | < 95.0% | 50% |
+
+## Bentuk Kompensasi
+Kompensasi SLA diberikan dalam bentuk **kredit layanan**, bukan uang tunai. Kredit dipotong langsung pada tagihan berikutnya, tidak dapat diuangkan, dan tidak dapat dipindahtangankan ke akun lain.
+
+## Yang Tidak Tercakup
+Target uptime tidak berlaku untuk kondisi berikut:
+
+- Pemeliharaan terjadwal yang sudah diumumkan minimal 48 jam sebelumnya
+- Gangguan akibat plugin, mod, skrip, atau konfigurasi yang dipasang pelanggan
+- Gangguan jaringan pihak ketiga di luar kendali infrastruktur kami
+- Penyalahgunaan sumber daya oleh pelanggan hingga menyebabkan degradasi sendiri
+- Keadaan kahar (force majeure) seperti bencana alam, kebakaran, atau perintah otoritas
 
 ## Waktu Respons Dukungan
 Kritis 15 menit, tinggi 1 jam, normal 4 jam, rendah 12 jam.
@@ -139,7 +182,7 @@ Ajukan maksimal 14 hari setelah insiden melalui tiket, sertakan waktu kejadian d
 - Pelanggaran hak cipta dan distribusi software bajakan
 
 ## Penggunaan Wajar
-Bandwidth unmetered mengikuti prinsip fair-use; penggunaan sustained di atas 80% kapasitas port dapat dibatasi setelah pemberitahuan.
+Bandwidth tidak dibatasi kuota dan mengikuti prinsip pemakaian wajar (fair-use); penggunaan sustained di atas 80% kapasitas port dapat dibatasi setelah pemberitahuan.
 
 ## Penegakan
 Peringatan → suspensi → terminasi. Pelanggaran kritis dapat langsung diterminasi dan dilaporkan ke pihak berwenang.`,
@@ -161,7 +204,7 @@ Kami tidak memasang cookie iklan pihak ketiga.`,
       },
       about: {
         story:
-          "WangStore lahir tahun 2019 dari satu node kecil di Jakarta yang dipakai untuk menampung server survival milik komunitas teman sendiri. Ketika lag membuat 40 pemain keluar dalam satu malam, kami memutuskan membangun ulang semuanya: CPU frekuensi tinggi, NVMe Gen4, jaringan ter-filter, dan panel yang benar-benar bisa dipakai orang non-teknis. Hari ini WangStore menjalankan ribuan instance game dan cloud di lima region, tetapi cara kerjanya tetap sama — dengarkan pemain, ukur TPS, perbaiki sampai mulus.",
+          "WangStore lahir tahun 2019 dari satu node kecil di Jakarta yang dipakai untuk menampung server survival milik komunitas teman sendiri. Ketika lag membuat 40 pemain keluar dalam satu malam, kami memutuskan membangun ulang semuanya: prosesor kelas server, penyimpanan SSD, jaringan ter-filter, dan panel yang benar-benar bisa dipakai orang non-teknis. Hari ini armada kami berdiri di atas tiga kelas prosesor — Xeon E5-2690 v4 untuk paket Low yang bebas diracik, Xeon Gold 6138 yang sedang kami siapkan, dan Ryzen 9 9950X untuk paket High berperforma tertinggi. Cara kerjanya tetap sama seperti hari pertama — dengarkan pemain, ukur TPS, perbaiki sampai mulus.",
         vision:
           "Menjadi fondasi infrastruktur paling andal bagi kreator, komunitas game, dan developer di Asia Tenggara.",
         mission: [
@@ -179,7 +222,7 @@ Kami tidak memasang cookie iklan pihak ketiga.`,
           {
             name: "Rania Dewanti",
             role: "Head of Infrastructure",
-            bio: "Mengelola armada node Ryzen & EPYC, otomasi provisioning, serta kapasitas lintas region.",
+            bio: "Mengelola armada node Xeon dan Ryzen, otomasi provisioning, serta kapasitas lintas region.",
           },
           {
             name: "Bagas Herlambang",
@@ -193,9 +236,9 @@ Kami tidak memasang cookie iklan pihak ketiga.`,
           },
         ],
         tech: [
-          "AMD Ryzen 9 7950X & EPYC Genoa",
-          "NVMe Gen4 RAID-10",
-          "Jaringan 10–40 Gbps ter-filter",
+          "Intel Xeon E5-2690 v4, Xeon Gold 6138 & AMD Ryzen 9 9950X",
+          "Penyimpanan SSD enterprise",
+          "Jaringan ter-filter tanpa kuota bandwidth",
           "Pterodactyl & Reviactyl Panel",
           "Docker + PM2 orchestration",
           "PostgreSQL 16 & Redis 7",
@@ -216,10 +259,7 @@ Kami tidak memasang cookie iklan pihak ketiga.`,
       base: 5000,
       perCore: 7000,
       perGbRam: 4500,
-      perGbSsd: 300,
-      perGbNvme: 550,
-      perGbHdd: 120,
-      perTbBandwidth: 4000,
+      perGbStorage: 300,
       dedicatedIp: 25000,
       perExtraPort: 3000,
       backup: 15000,
@@ -487,7 +527,7 @@ Struktur otentikasi WangStore sudah 2FA-ready: aktifkan TOTP dari halaman profil
         id: "faq_5",
         question: "Bagaimana kebijakan refund?",
         answer:
-          "Garansi 7 hari untuk layanan Minecraft Hosting dan VPS baru. Detail lengkap ada di halaman Refund Policy.",
+          "Semua pembelian bersifat final. Tidak ada refund karena salah memilih spesifikasi atau berubah pikiran. Kompensasi berupa kredit layanan hanya diberikan bila kegagalan berasal dari pihak kami — misalnya server tidak pernah aktif atau uptime di bawah target SLA. Konsultasi sebelum membeli gratis lewat WhatsApp, Discord, atau tiket. Detail lengkap ada di halaman Refund Policy.",
         category: "Billing",
       },
       {
@@ -513,24 +553,24 @@ Struktur otentikasi WangStore sudah 2FA-ready: aktifkan TOTP dari halaman profil
       },
     ],
     nodes: [
-      { id: "jkt-01", name: "Node Jakarta 01", region: "Indonesia", status: "OPERATIONAL", uptime30d: 99.99, cpu: "Ryzen 9 7950X", ram: "128 GB DDR5", storage: "4× NVMe Gen4 RAID-10", network: "10 Gbps filtered" },
-      { id: "jkt-02", name: "Node Jakarta 02", region: "Indonesia", status: "OPERATIONAL", uptime30d: 99.97, cpu: "Ryzen 9 7900X", ram: "128 GB DDR5", storage: "4× NVMe Gen4 RAID-10", network: "10 Gbps filtered" },
-      { id: "sgp-01", name: "Node Singapore 01", region: "Singapore", status: "OPERATIONAL", uptime30d: 99.98, cpu: "EPYC 9354", ram: "256 GB DDR5", storage: "8× NVMe Gen4 RAID-10", network: "40 Gbps filtered" },
-      { id: "tyo-01", name: "Node Tokyo 01", region: "Japan", status: "OPERATIONAL", uptime30d: 99.95, cpu: "Ryzen 9 7950X3D", ram: "128 GB DDR5", storage: "4× NVMe Gen4 RAID-10", network: "10 Gbps filtered" },
-      { id: "fra-01", name: "Node Frankfurt 01", region: "Germany", status: "MAINTENANCE", uptime30d: 99.9, cpu: "EPYC 9254", ram: "256 GB DDR5", storage: "8× NVMe Gen4 RAID-10", network: "20 Gbps filtered" },
-      { id: "ash-01", name: "Node Ashburn 01", region: "USA", status: "OPERATIONAL", uptime30d: 99.93, cpu: "Ryzen 9 7950X", ram: "128 GB DDR5", storage: "4× NVMe Gen4 RAID-10", network: "10 Gbps filtered" },
+      { id: "jkt-low-01", name: "Node Jakarta Low 01", region: "Indonesia", status: "OPERATIONAL", uptime30d: 99.99, cpu: "Intel Xeon E5-2690 v4", ram: "128 GB DDR4 ECC", storage: "SSD enterprise RAID-10", network: "Filtered, tanpa kuota" },
+      { id: "jkt-low-02", name: "Node Jakarta Low 02", region: "Indonesia", status: "OPERATIONAL", uptime30d: 99.97, cpu: "Intel Xeon E5-2690 v4", ram: "128 GB DDR4 ECC", storage: "SSD enterprise RAID-10", network: "Filtered, tanpa kuota" },
+      { id: "jkt-high-01", name: "Node Jakarta High 01", region: "Indonesia", status: "OPERATIONAL", uptime30d: 99.98, cpu: "AMD Ryzen 9 9950X", ram: "192 GB DDR5", storage: "SSD NVMe enterprise", network: "Filtered, tanpa kuota" },
+      { id: "sgp-low-01", name: "Node Singapore Low 01", region: "Singapore", status: "OPERATIONAL", uptime30d: 99.96, cpu: "Intel Xeon E5-2690 v4", ram: "128 GB DDR4 ECC", storage: "SSD enterprise RAID-10", network: "Filtered, tanpa kuota" },
+      { id: "sgp-high-01", name: "Node Singapore High 01", region: "Singapore", status: "OPERATIONAL", uptime30d: 99.95, cpu: "AMD Ryzen 9 9950X", ram: "192 GB DDR5", storage: "SSD NVMe enterprise", network: "Filtered, tanpa kuota" },
+      { id: "jkt-med-01", name: "Node Jakarta Medium 01", region: "Indonesia", status: "MAINTENANCE", uptime30d: 99.9, cpu: "Intel Xeon Gold 6138", ram: "256 GB DDR4 ECC", storage: "SSD enterprise RAID-10", network: "Filtered, tanpa kuota" },
     ],
     incidents: [
       {
         id: "inc_2026_01_10",
-        title: "Pemeliharaan terjadwal upgrade RAID controller Frankfurt 01",
+        title: "Penyiapan node Medium (Xeon Gold 6138) Jakarta",
         startedAt: "2026-01-12T18:00:00.000Z",
         resolvedAt: null,
         severity: "MAINTENANCE",
-        affected: ["fra-01"],
+        affected: ["jkt-med-01"],
         updates: [
-          { at: "2026-01-10T09:00:00.000Z", body: "Pemeliharaan dijadwalkan 12 Januari 18:00–21:00 UTC. Estimasi downtime 25 menit." },
-          { at: "2026-01-12T18:04:00.000Z", body: "Pekerjaan dimulai. Instance dimigrasikan sementara ke node cadangan." },
+          { at: "2026-01-10T09:00:00.000Z", body: "Node Xeon Gold 6138 memasuki tahap burn-in dan pengujian jaringan. Paket Medium belum dibuka untuk pemesanan." },
+          { at: "2026-01-12T18:04:00.000Z", body: "Instalasi selesai, kalibrasi kapasitas berjalan. Katalog paket Medium akan diumumkan setelah pengujian tuntas." },
         ],
       },
       {
@@ -539,7 +579,7 @@ Struktur otentikasi WangStore sudah 2FA-ready: aktifkan TOTP dari halaman profil
         startedAt: "2026-01-04T13:20:00.000Z",
         resolvedAt: "2026-01-04T14:05:00.000Z",
         severity: "MINOR",
-        affected: ["sgp-01"],
+        affected: ["sgp-low-01"],
         updates: [
           { at: "2026-01-04T13:20:00.000Z", body: "Terdeteksi latency naik 40 ms pada salah satu upstream." },
           { at: "2026-01-04T13:38:00.000Z", body: "Trafik dialihkan ke jalur transit alternatif." },
@@ -552,7 +592,7 @@ Struktur otentikasi WangStore sudah 2FA-ready: aktifkan TOTP dari halaman profil
         startedAt: "2025-12-21T20:11:00.000Z",
         resolvedAt: "2025-12-21T20:39:00.000Z",
         severity: "MAJOR",
-        affected: ["jkt-01", "jkt-02"],
+        affected: ["jkt-low-01", "jkt-low-02"],
         updates: [
           { at: "2025-12-21T20:11:00.000Z", body: "Scrubbing otomatis aktif, sebagian pemain mengalami packet loss." },
           { at: "2025-12-21T20:26:00.000Z", body: "Filter khusus diterapkan pada pola amplification NTP." },
@@ -563,7 +603,7 @@ Struktur otentikasi WangStore sudah 2FA-ready: aktifkan TOTP dari halaman profil
     announcements: [
       {
         id: "ann_1",
-        body: "Region Tokyo kini tersedia — latency 68 ms dari Jakarta dengan NVMe Gen4.",
+        body: "Paket High berbasis AMD Ryzen 9 9950X kini tersedia — mulai Rp300.000/bulan. Paket Medium (Xeon Gold 6138) masih dalam penyiapan.",
         level: "SUCCESS",
         active: true,
       },

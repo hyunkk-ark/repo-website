@@ -29,23 +29,113 @@ export const PANELS = [
   { id: "reviactyl", label: "Reviactyl" },
 ] as const;
 
+export type TierId = "low" | "medium" | "high";
+
+export interface Tier {
+  id: TierId;
+  label: string;
+  cpuName: string;
+  cpuShort: string;
+  /** `custom` membuka slider sumber daya, `package` mengunci ke katalog paket tetap. */
+  mode: "custom" | "package";
+  /** `ongoing` berarti node masih disiapkan dan belum dapat dipesan sama sekali. */
+  status: "available" | "ongoing";
+  tagline: string;
+  description: string;
+  highlights: string[];
+  /** Pengali kapasitas CPU relatif terhadap Xeon Gold 6138 (= 1). */
+  perfFactor: number;
+}
+
+export const TIERS: Tier[] = [
+  {
+    id: "low",
+    label: "Low",
+    cpuName: "Intel Xeon E5-2690 v4",
+    cpuShort: "Xeon E5",
+    mode: "custom",
+    status: "available",
+    tagline: "Bebas diracik, paling ekonomis",
+    description:
+      "Node Xeon E5-2690 v4 dengan RAM DDR4 ECC. Satu-satunya paket yang bebas Anda racik sendiri: geser CPU, RAM, dan penyimpanan sesuai kebutuhan. Cocok untuk survival, SMP komunitas, bot, dan VPS ringan yang mengutamakan harga.",
+    highlights: ["Racik sendiri lewat slider", "DDR4 ECC", "Mulai Rp45.000/bulan"],
+    perfFactor: 0.82,
+  },
+  {
+    id: "medium",
+    label: "Medium",
+    cpuName: "Intel Xeon Gold 6138",
+    cpuShort: "Xeon Gold",
+    mode: "package",
+    status: "ongoing",
+    tagline: "Sedang disiapkan, belum dapat dipesan",
+    description:
+      "Node Xeon Gold 6138 masih dalam tahap penyiapan di data center. Paket dan harganya belum kami rilis, sehingga tier ini belum dapat dipesan. Hubungi kami bila ingin masuk daftar tunggu.",
+    highlights: ["Node dalam penyiapan", "Katalog paket menyusul", "Daftar tunggu dibuka"],
+    perfFactor: 1,
+  },
+  {
+    id: "high",
+    label: "High",
+    cpuName: "AMD Ryzen 9 9950X",
+    cpuShort: "Ryzen 9",
+    mode: "package",
+    status: "available",
+    tagline: "Clock tertinggi, dijual per paket",
+    description:
+      "Node AMD Ryzen 9 9950X dengan clock single-thread tertinggi di armada kami — faktor penentu TPS pada server Minecraft yang ramai. Dijual dalam konfigurasi paket tetap agar kapasitas per node tetap terjaga.",
+    highlights: ["Single-thread tercepat", "Penyimpanan SSD NVMe", "Konfigurasi paket tetap"],
+    perfFactor: 1.45,
+  },
+];
+
+export function getTier(id: string): Tier {
+  return TIERS.find((t) => t.id === id) ?? TIERS[0];
+}
+
+export interface ServerPackage {
+  id: string;
+  tier: TierId;
+  label: string;
+  cpu: number;
+  ram: number;
+  storage: number;
+  /** Harga tetap per bulan; tidak dikalikan pengali region. */
+  price: number;
+  popular: boolean;
+}
+
+export const PACKAGES: ServerPackage[] = [
+  { id: "high-2c4g", tier: "high", label: "2 vCore / 4 GB", cpu: 2, ram: 4, storage: 30, price: 300_000, popular: false },
+  { id: "high-3c6g", tier: "high", label: "3 vCore / 6 GB", cpu: 3, ram: 6, storage: 40, price: 420_000, popular: false },
+  { id: "high-4c8g", tier: "high", label: "4 vCore / 8 GB", cpu: 4, ram: 8, storage: 50, price: 600_000, popular: true },
+  { id: "high-6c12g", tier: "high", label: "6 vCore / 12 GB", cpu: 6, ram: 12, storage: 60, price: 850_000, popular: false },
+  { id: "high-8c16g", tier: "high", label: "8 vCore / 16 GB", cpu: 8, ram: 16, storage: 70, price: 1_100_000, popular: false },
+  { id: "high-10c32g", tier: "high", label: "10 vCore / 32 GB", cpu: 10, ram: 32, storage: 110, price: 2_100_000, popular: false },
+];
+
+export function packagesFor(tier: string): ServerPackage[] {
+  return PACKAGES.filter((p) => p.tier === tier);
+}
+
+export function getPackage(id: string): ServerPackage | null {
+  return PACKAGES.find((p) => p.id === id) ?? null;
+}
+
+/** Batas slider — hanya berlaku untuk tier Low yang bermode `custom`. */
 export const LIMITS = {
-  cpu: { min: 2, max: 32, step: 1 },
-  ram: { min: 4, max: 256, step: 2 },
-  ssd: { min: 20, max: 2000, step: 10 },
-  nvme: { min: 0, max: 4000, step: 10 },
-  hdd: { min: 0, max: 8000, step: 100 },
-  bandwidth: { min: 1, max: 100, step: 1 },
+  cpu: { min: 2, max: 16, step: 1 },
+  ram: { min: 4, max: 32, step: 2 },
+  storage: { min: 20, max: 500, step: 10 },
   ports: { min: 0, max: 20, step: 1 },
 };
 
 export interface BuildConfig {
+  tier: TierId;
+  packageId: string;
   cpu: number;
   ram: number;
-  ssd: number;
-  nvme: number;
-  hdd: number;
-  bandwidth: number;
+  storage: number;
   os: string;
   java: string;
   mcVersion: string;
@@ -61,12 +151,11 @@ export interface BuildConfig {
 }
 
 export const DEFAULT_CONFIG: BuildConfig = {
+  tier: "low",
+  packageId: "",
   cpu: 2,
   ram: 4,
-  ssd: 20,
-  nvme: 0,
-  hdd: 0,
-  bandwidth: 5,
+  storage: 20,
   os: "Ubuntu 24.04 LTS",
   java: "Java 21",
   mcVersion: "1.21.4",
@@ -95,14 +184,33 @@ function clampStep(value: number, { min, max, step }: { min: number; max: number
 
 export function normalizeConfig(input: Partial<BuildConfig>): BuildConfig {
   const cfg = { ...DEFAULT_CONFIG, ...input };
+  const tier = getTier(cfg.tier);
+
+  // Paket tetap: spesifikasi selalu diambil dari katalog, bukan dari kiriman
+  // klien, sehingga harga tidak dapat dimanipulasi lewat payload.
+  let packageId = "";
+  let cpu = clampStep(Number(cfg.cpu), LIMITS.cpu);
+  let ram = clampStep(Number(cfg.ram), LIMITS.ram);
+  let storage = clampStep(Number(cfg.storage), LIMITS.storage);
+
+  if (tier.mode === "package") {
+    const catalog = packagesFor(tier.id);
+    const pkg = catalog.find((p) => p.id === cfg.packageId) ?? catalog[0] ?? null;
+    if (pkg) {
+      packageId = pkg.id;
+      cpu = pkg.cpu;
+      ram = pkg.ram;
+      storage = pkg.storage;
+    }
+  }
+
   return {
     ...cfg,
-    cpu: clampStep(Number(cfg.cpu), LIMITS.cpu),
-    ram: clampStep(Number(cfg.ram), LIMITS.ram),
-    ssd: clampStep(Number(cfg.ssd), LIMITS.ssd),
-    nvme: clampStep(Number(cfg.nvme), LIMITS.nvme),
-    hdd: clampStep(Number(cfg.hdd), LIMITS.hdd),
-    bandwidth: clampStep(Number(cfg.bandwidth), LIMITS.bandwidth),
+    tier: tier.id,
+    packageId,
+    cpu,
+    ram,
+    storage,
     extraPorts: clampStep(Number(cfg.extraPorts), LIMITS.ports),
     software: (SOFTWARES.find((s) => s.id === cfg.software)?.id ?? "paper") as SoftwareId,
     panel: (PANELS.find((p) => p.id === cfg.panel)?.id ?? "pterodactyl") as BuildConfig["panel"],
@@ -147,10 +255,11 @@ export interface Metrics {
 /** Deterministic capacity model used by both the UI and the order API. */
 export function estimateMetrics(cfg: BuildConfig): Metrics {
   const sw = SOFTWARES.find((s) => s.id === cfg.software) ?? SOFTWARES[0];
+  const tier = getTier(cfg.tier);
   const isProxy = sw.kind === "proxy";
 
   const ramForPlayers = Math.max(0, cfg.ram - (isProxy ? 0.5 : 1.5)) / sw.ramFactor;
-  const cpuCapacity = cfg.cpu * (isProxy ? 55 : 22) * sw.tpsFactor;
+  const cpuCapacity = cfg.cpu * (isProxy ? 55 : 22) * sw.tpsFactor * tier.perfFactor;
   const ramCapacity = ramForPlayers * (isProxy ? 45 : 9);
   const players = Math.max(4, Math.round(Math.min(cpuCapacity, ramCapacity)));
 
@@ -162,7 +271,7 @@ export function estimateMetrics(cfg: BuildConfig): Metrics {
   const ramUsage = Math.min(94, Math.round((players / Math.max(1, ramCapacity)) * 74 + 12 * sw.ramFactor));
   const plugins = Math.max(5, Math.round(cfg.ram * 4.5 + cfg.cpu * 6 - (isProxy ? 20 : 0)));
 
-  const score = cfg.cpu * 2 + cfg.ram + (cfg.nvme > 0 ? 6 : 0);
+  const score = (cfg.cpu * 2 + cfg.ram) * tier.perfFactor;
   const grade = score >= 60 ? "S" : score >= 40 ? "A" : score >= 22 ? "B" : "C";
 
   return { tps, players, cpuLoad, ramUsage, plugins, grade };
@@ -174,32 +283,50 @@ export function computeQuote(
   regions: Region[],
   coupon?: Coupon | null,
 ): Quote {
+  const tier = getTier(cfg.tier);
   const region = regions.find((r) => r.id === cfg.region) ?? regions[0];
   const mult = region?.priceMultiplier ?? 1;
 
-  const lines: PriceBreakdown[] = [
-    { label: "Base platform", amount: formula.base },
-    { label: `${cfg.cpu} vCore CPU`, amount: cfg.cpu * formula.perCore },
-    { label: `${cfg.ram} GB RAM DDR5`, amount: cfg.ram * formula.perGbRam },
-  ];
-  if (cfg.ssd) lines.push({ label: `${cfg.ssd} GB SSD`, amount: cfg.ssd * formula.perGbSsd });
-  if (cfg.nvme) lines.push({ label: `${cfg.nvme} GB NVMe Gen4`, amount: cfg.nvme * formula.perGbNvme });
-  if (cfg.hdd) lines.push({ label: `${cfg.hdd} GB HDD`, amount: cfg.hdd * formula.perGbHdd });
-  lines.push({ label: `${cfg.bandwidth} TB bandwidth`, amount: cfg.bandwidth * formula.perTbBandwidth });
-  if (cfg.panel === "pterodactyl") lines.push({ label: "Pterodactyl Panel", amount: formula.panelPterodactyl });
-  if (cfg.panel === "reviactyl") lines.push({ label: "Reviactyl Panel", amount: formula.panelReviactyl });
-  if (cfg.dedicatedIp) lines.push({ label: "Dedicated IPv4", amount: formula.dedicatedIp });
-  if (cfg.extraPorts) lines.push({ label: `${cfg.extraPorts} port tambahan`, amount: cfg.extraPorts * formula.perExtraPort });
-  if (cfg.backup) lines.push({ label: "Automatic backup", amount: formula.backup });
-  if (cfg.prioritySupport) lines.push({ label: "Priority support", amount: formula.prioritySupport });
-  if (cfg.ddosAdvanced) lines.push({ label: "Advanced DDoS filtering", amount: formula.ddosAdvanced });
+  const lines: PriceBreakdown[] = [];
+  let monthly = 0;
 
-  const raw = lines.reduce((sum, l) => sum + l.amount, 0);
-  let monthly = Math.round((raw * mult) / 500) * 500;
-  if (region && region.priceMultiplier !== 1) {
-    lines.push({ label: `Region ${region.name} (×${region.priceMultiplier})`, amount: monthly - raw });
+  if (tier.mode === "package") {
+    // Harga paket bersifat tetap: tidak dikalikan pengali region dan tidak
+    // dibulatkan ulang.
+    const pkg = getPackage(cfg.packageId);
+    if (pkg) {
+      lines.push({ label: `Paket ${tier.label} ${pkg.label}`, amount: pkg.price });
+      monthly = pkg.price;
+    }
+  } else {
+    lines.push({ label: "Base platform", amount: formula.base });
+    lines.push({ label: `${cfg.cpu} vCore ${tier.cpuShort}`, amount: cfg.cpu * formula.perCore });
+    lines.push({ label: `${cfg.ram} GB RAM`, amount: cfg.ram * formula.perGbRam });
+    lines.push({ label: `${cfg.storage} GB penyimpanan`, amount: cfg.storage * formula.perGbStorage });
+
+    const raw = lines.reduce((sum, l) => sum + l.amount, 0);
+    monthly = Math.round((raw * mult) / 500) * 500;
+    if (region && region.priceMultiplier !== 1) {
+      lines.push({ label: `Region ${region.name} (×${region.priceMultiplier})`, amount: monthly - raw });
+    }
+    if (monthly < 45000) {
+      lines.push({ label: "Penyesuaian minimum", amount: 45000 - monthly });
+      monthly = 45000;
+    }
   }
-  monthly = Math.max(45000, monthly);
+
+  // Add-on berlaku untuk semua tier dan ditambahkan setelah harga dasar.
+  const addons: PriceBreakdown[] = [];
+  if (cfg.panel === "pterodactyl") addons.push({ label: "Pterodactyl Panel", amount: formula.panelPterodactyl });
+  if (cfg.panel === "reviactyl") addons.push({ label: "Reviactyl Panel", amount: formula.panelReviactyl });
+  if (cfg.dedicatedIp) addons.push({ label: "Dedicated IPv4", amount: formula.dedicatedIp });
+  if (cfg.extraPorts) addons.push({ label: `${cfg.extraPorts} port tambahan`, amount: cfg.extraPorts * formula.perExtraPort });
+  if (cfg.backup) addons.push({ label: "Automatic backup", amount: formula.backup });
+  if (cfg.prioritySupport) addons.push({ label: "Priority support", amount: formula.prioritySupport });
+  if (cfg.ddosAdvanced) addons.push({ label: "Advanced DDoS filtering", amount: formula.ddosAdvanced });
+
+  lines.push(...addons);
+  monthly += addons.reduce((sum, l) => sum + l.amount, 0);
 
   const cycle = CYCLES[cfg.billingCycle];
   const beforeCycle = monthly * cycle.months;

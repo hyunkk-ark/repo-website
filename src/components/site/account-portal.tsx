@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useState } from "react";
 import { Bell, Inbox, Loader2, Package, Save, Search, Settings2 } from "lucide-react";
 import type { Order, Ticket } from "@/lib/types";
-import { formatIDR, normalizeConfig, PANELS, SOFTWARES, type BuildConfig } from "@/lib/pricing";
+import { formatIDR, getTier, normalizeConfig, PANELS, SOFTWARES, type BuildConfig } from "@/lib/pricing";
 import { Badge, Button, ButtonLink, Card, Stat } from "@/components/ui";
 import { formatDateTime } from "@/lib/utils";
 import { useMounted, useStoredJson } from "@/lib/client-hooks";
@@ -125,7 +125,8 @@ export function AccountPortal({ whatsapp, discord }: { whatsapp: string; discord
                       </div>
                     </div>
                     <p className="mt-3 text-xs text-[#a99fc8]">
-                      {String(o.config.cpu)} vCore • {String(o.config.ram)} GB RAM • {String(o.config.ssd)} GB SSD •{" "}
+                      Paket {getTier(String(o.config.tier)).label} • {String(o.config.cpu)} vCore •{" "}
+                      {String(o.config.ram)} GB RAM • {String(o.config.storage)} GB penyimpanan •{" "}
                       {SOFTWARES.find((s) => s.id === o.config.software)?.label} •{" "}
                       {PANELS.find((p) => p.id === o.config.panel)?.label}
                     </p>
@@ -191,8 +192,8 @@ export function AccountPortal({ whatsapp, discord }: { whatsapp: string; discord
         {savedConfig ? (
           <>
             <p className="mt-3 text-sm text-[#cdc3ea]">
-              {savedConfig.cpu} vCore • {savedConfig.ram} GB RAM • {savedConfig.ssd} GB SSD •{" "}
-              {savedConfig.nvme ? `${savedConfig.nvme} GB NVMe • ` : ""}
+              Paket {getTier(savedConfig.tier).label} • {savedConfig.cpu} vCore • {savedConfig.ram} GB RAM •{" "}
+              {savedConfig.storage} GB penyimpanan •{" "}
               {SOFTWARES.find((s) => s.id === savedConfig.software)?.label} • region {savedConfig.region.toUpperCase()}
             </p>
             <ButtonLink href="/builder" className="mt-4" size="sm">

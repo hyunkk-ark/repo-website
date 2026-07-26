@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { JAVA_VERSIONS, LIMITS, MC_VERSIONS, OPERATING_SYSTEMS, PANELS, SOFTWARES } from "./pricing";
+import { JAVA_VERSIONS, LIMITS, MC_VERSIONS, OPERATING_SYSTEMS, PANELS, SOFTWARES, TIERS } from "./pricing";
 
 /** Strips characters commonly used for HTML/script injection in stored content. */
 export function sanitizeText(input: string): string {
@@ -30,13 +30,17 @@ export const whatsappSchema = z
   .pipe(z.string().min(9, "Nomor WhatsApp tidak valid").max(15, "Nomor WhatsApp tidak valid"))
   .transform((v) => (v.startsWith("0") ? `62${v.slice(1)}` : v));
 
+// Nilai sumber daya sengaja diterima dalam rentang longgar: `normalizeConfig`
+// yang memangkasnya ke `LIMITS` (tier custom) atau menimpanya dengan katalog
+// paket (tier package), sehingga kiriman berlebih dipangkas, bukan ditolak.
+const resourceNumber = z.coerce.number().min(0).max(100_000);
+
 export const configSchema = z.object({
-  cpu: z.coerce.number().min(LIMITS.cpu.min).max(LIMITS.cpu.max),
-  ram: z.coerce.number().min(LIMITS.ram.min).max(LIMITS.ram.max),
-  ssd: z.coerce.number().min(LIMITS.ssd.min).max(LIMITS.ssd.max),
-  nvme: z.coerce.number().min(LIMITS.nvme.min).max(LIMITS.nvme.max),
-  hdd: z.coerce.number().min(LIMITS.hdd.min).max(LIMITS.hdd.max),
-  bandwidth: z.coerce.number().min(LIMITS.bandwidth.min).max(LIMITS.bandwidth.max),
+  tier: z.enum(TIERS.map((t) => t.id) as [string, ...string[]]),
+  packageId: z.string().max(40).optional().default(""),
+  cpu: resourceNumber,
+  ram: resourceNumber,
+  storage: resourceNumber,
   os: z.enum(OPERATING_SYSTEMS as [string, ...string[]]),
   java: z.enum(JAVA_VERSIONS as [string, ...string[]]),
   mcVersion: z.enum(MC_VERSIONS as [string, ...string[]]),
@@ -45,6 +49,7 @@ export const configSchema = z.object({
   region: z.string().min(2).max(4),
   dedicatedIp: z.boolean(),
   extraPorts: z.coerce.number().min(LIMITS.ports.min).max(LIMITS.ports.max),
+
   backup: z.boolean(),
   prioritySupport: z.boolean(),
   ddosAdvanced: z.boolean(),

@@ -91,12 +91,12 @@ export default async function WhyPage() {
         <div className="mx-auto max-w-4xl">
           <Reveal>
             <SectionHeading
-              eyebrow="Jaminan"
-              title="Coba 7 hari, tidak cocok uang kembali"
-              description="Berlaku untuk layanan Minecraft Hosting dan VPS baru sesuai ketentuan pada halaman Refund Policy."
+              eyebrow="Konsultasi Dulu"
+              title="Pastikan dulu, baru bayar"
+              description="Setiap pembelian di WangStore bersifat final, karena itu kami tidak ingin Anda salah beli. Konsultasikan spesifikasi, region, dan software Anda lebih dulu — gratis dan tanpa kewajiban. Bila kegagalan datang dari pihak kami, kompensasi tetap diberikan sesuai SLA."
             />
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <ButtonLink href="/builder">Mulai Sekarang</ButtonLink>
+              <ButtonLink href="/contact">Konsultasi Gratis</ButtonLink>
               <ButtonLink href="/legal/refund" variant="secondary">
                 Baca Ketentuan
               </ButtonLink>

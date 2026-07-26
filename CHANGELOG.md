@@ -7,6 +7,35 @@ dan proyek ini menganut [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+### Diubah
+
+#### Kebijakan pembelian
+- Garansi 7 hari dihapus sepenuhnya; seluruh pembelian kini bersifat final
+- Refund Policy ditulis ulang: tanggung jawab pelanggan, tabel kompensasi bila
+  kegagalan berasal dari pihak WangStore, pengecualian, prorata, dan cara mengajukan
+- Terms of Service: pasal baru "Pembelian Bersifat Final" dan penegasan batasan
+  tanggung jawab atas kehilangan keuntungan maupun data akibat kelalaian pelanggan
+- SLA: bagian "Bentuk Kompensasi" (kredit layanan, tidak dapat diuangkan) dan
+  "Yang Tidak Tercakup"
+- Pemberitahuan sebelum membayar di tiga titik: kartu ringkasan Server Builder,
+  pernyataan persetujuan pada pesan WhatsApp, dan catatan pada halaman konfirmasi pesanan
+- Halaman Kenapa WangStore: janji garansi diganti ajakan konsultasi gratis
+
+#### Server Builder
+- Tiga kelas prosesor: Low (Xeon E5-2690 v4, bebas diracik), Medium (Xeon Gold 6138,
+  berstatus *ongoing*), dan High (Ryzen 9 9950X, enam paket tetap)
+- Field `ssd`, `nvme`, dan `hdd` disatukan menjadi satu field `storage`
+- Field `bandwidth` dihapus; kuota diganti kebijakan pemakaian wajar
+- `PriceFormula`: `perGbSsd`, `perGbNvme`, `perGbHdd`, dan `perTbBandwidth`
+  disatukan menjadi `perGbStorage`
+- Estimasi performa memperhitungkan `perfFactor` tiap kelas prosesor
+- Klaim hardware di seluruh situs disesuaikan dengan tiga CPU yang benar-benar dipakai
+
+### Diperbaiki
+
+- Pesanan kelas prosesor berstatus *ongoing* tidak lagi lolos dengan total Rp0;
+  API menolak dengan HTTP 409, dan `packageId` tak dikenal ditolak dengan HTTP 422
+
 ## [1.0.0] — 2026-07-25
 
 Rilis produksi pertama platform hosting WangStore.
@@ -29,7 +58,7 @@ Rilis produksi pertama platform hosting WangStore.
 - Halaman 404 khusus
 
 #### Server Builder
-- Konfigurasi bebas tanpa paket: CPU, RAM, SSD, NVMe, HDD, bandwidth, OS, Java, versi Minecraft, software, panel, region, dan add-on
+- Konfigurasi server: kelas prosesor, CPU, RAM, penyimpanan, OS, Java, versi Minecraft, software, panel, region, dan add-on
 - Delapan server software: Paper, Purpur, Fabric, Forge, NeoForge, Vanilla, Velocity, Waterfall
 - Estimasi realtime: harga bulanan, TPS, jumlah pemain, beban CPU, pemakaian RAM, rekomendasi plugin, grade build
 - Siklus penagihan bulanan, 3 bulan (−5%), dan 12 bulan (−15%)

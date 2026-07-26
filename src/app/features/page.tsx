@@ -34,7 +34,7 @@ const GROUPS = [
   {
     title: "Kontrol Penuh",
     items: [
-      { icon: Sliders, title: "Konfigurasi bebas", desc: "Atur core, RAM, dan tiga tier storage secara terpisah — bayar tepat yang dipakai." },
+      { icon: Sliders, title: "Konfigurasi bebas", desc: "Paket Low bebas diracik: atur core, RAM, dan penyimpanan sendiri — bayar tepat yang dipakai." },
       { icon: Blocks, title: "Delapan software server", desc: "Paper, Purpur, Fabric, Forge, NeoForge, Vanilla, Velocity, dan Waterfall siap satu klik." },
       { icon: Terminal, title: "Akses root & SFTP", desc: "SSH penuh pada VPS, SFTP dan konsol web pada seluruh instance game." },
       { icon: Puzzle, title: "Panel pilihan Anda", desc: "Pterodactyl, Reviactyl, atau tanpa panel sama sekali." },
@@ -43,9 +43,9 @@ const GROUPS = [
   {
     title: "Performa",
     items: [
-      { icon: Cpu, title: "CPU frekuensi tinggi", desc: "Boost hingga 5,7 GHz — faktor utama TPS stabil di server ramai." },
+      { icon: Cpu, title: "Tiga kelas prosesor", desc: "Xeon E5-2690 v4, Xeon Gold 6138, dan Ryzen 9 9950X — pilih sesuai kebutuhan TPS dan anggaran." },
       { icon: Gauge, title: "Estimasi kapasitas transparan", desc: "TPS, jumlah pemain, beban CPU/RAM, dan rekomendasi plugin ditampilkan sebelum membeli." },
-      { icon: Network, title: "NVMe Gen4 RAID-10", desc: "Chunk loading dan restart dunia besar terasa instan." },
+      { icon: Network, title: "Penyimpanan SSD", desc: "SSD enterprise pada paket Low dan SSD NVMe pada paket High — chunk loading terasa ringan." },
       { icon: Globe2, title: "Lima region", desc: "Indonesia, Singapura, Jepang, Jerman, dan Amerika Serikat." },
     ],
   },

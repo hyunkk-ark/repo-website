@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Server Builder",
   description:
-    "Racik server Anda sendiri: CPU, RAM, SSD/NVMe/HDD, bandwidth, OS, Java, versi Minecraft, software, panel, region, dan add-on dengan harga realtime.",
+    "Pilih kelas prosesor lalu racik server Anda: CPU, RAM, penyimpanan, OS, Java, versi Minecraft, software, panel, region, dan add-on dengan harga realtime.",
   alternates: { canonical: siteUrl("/builder") },
   openGraph: { title: "Server Builder | WangStore", url: siteUrl("/builder") },
 };
@@ -22,7 +22,7 @@ export default async function BuilderPage() {
       <PageHero
         eyebrow="Server Builder"
         title="Racik server persis seperti yang Anda butuhkan"
-        description="Tidak ada paket kaku. Geser slider, pilih software dan region, lalu lihat harga serta estimasi performa berubah seketika. Konfigurasi minimum 2 core / 4 GB RAM / 20 GB SSD mulai Rp45.000 per bulan."
+        description="Tiga kelas prosesor: Low (Xeon E5-2690 v4) bebas diracik mulai Rp45.000 per bulan, Medium (Xeon Gold 6138) sedang disiapkan, dan High (Ryzen 9 9950X) dalam paket tetap mulai Rp300.000 per bulan."
       />
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <ServerBuilder

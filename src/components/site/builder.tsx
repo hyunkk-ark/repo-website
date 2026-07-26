@@ -2,7 +2,8 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { AlertTriangle, Check, Loader2, MessageCircle, RotateCcw, Save, Tag } from "lucide-react";
+import { AlertTriangle, Check, Clock, Cpu, Loader2, MessageCircle, RotateCcw, Save, Tag } from "lucide-react";
+import Link from "next/link";
 import {
   CYCLES,
   DEFAULT_CONFIG,
@@ -12,9 +13,12 @@ import {
   OPERATING_SYSTEMS,
   PANELS,
   SOFTWARES,
+  TIERS,
   computeQuote,
   formatIDR,
+  getTier,
   normalizeConfig,
+  packagesFor,
   type BuildConfig,
 } from "@/lib/pricing";
 import type { Coupon, PriceFormula, Region } from "@/lib/types";
@@ -163,9 +167,13 @@ export function ServerBuilder({ formula, regions, whatsapp }: Props) {
   const m = quote.metrics;
   const software = SOFTWARES.find((s) => s.id === cfg.software)!;
   const isProxy = software.kind === "proxy";
+  const tier = getTier(cfg.tier);
+  const tierPackages = packagesFor(tier.id);
+  const tierOngoing = tier.status === "ongoing";
 
   const summary = useMemo(() => {
     const region = regions.find((r) => r.id === cfg.region);
+    const summaryTier = getTier(cfg.tier);
     const lines = [
       "*PESANAN WANGSTORE*",
       "",
@@ -175,12 +183,10 @@ export function ServerBuilder({ formula, regions, whatsapp }: Props) {
       `Nama Server : ${form.serverName || "-"}`,
       "",
       "*SPESIFIKASI*",
+      `Paket       : ${summaryTier.label} — ${summaryTier.cpuName}`,
       `CPU         : ${cfg.cpu} vCore`,
-      `RAM         : ${cfg.ram} GB DDR5`,
-      `SSD         : ${cfg.ssd} GB`,
-      cfg.nvme ? `NVMe        : ${cfg.nvme} GB` : "",
-      cfg.hdd ? `HDD         : ${cfg.hdd} GB` : "",
-      `Bandwidth   : ${cfg.bandwidth} TB`,
+      `RAM         : ${cfg.ram} GB`,
+      `Penyimpanan : ${cfg.storage} GB`,
       `Region      : ${region?.flag ?? ""} ${region?.name ?? cfg.region}`,
       `OS          : ${cfg.os}`,
       `Software    : ${software.label}`,
@@ -297,14 +303,103 @@ export function ServerBuilder({ formula, regions, whatsapp }: Props) {
             <h2 className="font-[family-name:var(--font-display)] text-xl font-black">1. Sumber Daya</h2>
             <Badge tone="lime">Grade {m.grade}</Badge>
           </div>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2">
-            <Slider label="CPU" value={cfg.cpu} onChange={(v) => set("cpu", v)} {...LIMITS.cpu} unit="vCore" hint="Ryzen 9 / EPYC" />
-            <Slider label="RAM" value={cfg.ram} onChange={(v) => set("ram", v)} {...LIMITS.ram} unit="GB" hint="DDR5 ECC" />
-            <Slider label="SSD" value={cfg.ssd} onChange={(v) => set("ssd", v)} {...LIMITS.ssd} unit="GB" hint="SATA enterprise" />
-            <Slider label="NVMe Gen4" value={cfg.nvme} onChange={(v) => set("nvme", v)} {...LIMITS.nvme} unit="GB" hint="Tercepat" />
-            <Slider label="HDD" value={cfg.hdd} onChange={(v) => set("hdd", v)} {...LIMITS.hdd} unit="GB" hint="Arsip & backup" />
-            <Slider label="Bandwidth" value={cfg.bandwidth} onChange={(v) => set("bandwidth", v)} {...LIMITS.bandwidth} unit="TB" hint="Port 10 Gbps" />
+          {/* Tier selector */}
+          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+            {TIERS.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => set("tier", t.id)}
+                aria-pressed={cfg.tier === t.id}
+                className={cn(
+                  "rounded-2xl border-[3px] border-black p-4 text-left shadow-[3px_3px_0_0_#000] transition-all hover:-translate-y-0.5",
+                  cfg.tier === t.id ? "bg-gradient-to-br from-[#d946ef] to-[#7c3aed] text-white" : "bg-[#150f28] text-[#cdc3ea]",
+                )}
+              >
+                <span className="flex items-center justify-between gap-2">
+                  <span className="font-[family-name:var(--font-display)] text-lg font-black">{t.label}</span>
+                  {t.status === "ongoing" ? <Badge tone="cyan">Ongoing</Badge> : null}
+                </span>
+                <span className="mt-2 flex items-center gap-1.5 text-xs font-bold">
+                  <Cpu className="h-3.5 w-3.5 shrink-0" />
+                  {t.cpuName}
+                </span>
+                <span className="mt-1.5 block text-[11px] leading-relaxed opacity-80">{t.tagline}</span>
+              </button>
+            ))}
           </div>
+          <p className="mt-4 text-xs leading-relaxed text-[#8d83ad]">{tier.description}</p>
+
+          {tierOngoing ? (
+            <div className="mt-6 rounded-2xl border-[3px] border-[#fbbf24] bg-[#fbbf24]/10 p-5">
+              <p className="flex items-center gap-2 font-[family-name:var(--font-display)] text-base font-black text-[#fbbf24]">
+                <Clock className="h-5 w-5 shrink-0" />
+                Paket {tier.label} belum tersedia
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-[#e8c976]">
+                Node {tier.cpuName} masih dalam tahap penyiapan, sehingga paket ini belum dapat dipesan. Silakan{" "}
+                <Link href="/contact" className="font-black underline">
+                  hubungi kami
+                </Link>{" "}
+                untuk masuk daftar tunggu, atau pilih paket Low maupun High yang sudah siap pakai.
+              </p>
+            </div>
+          ) : tier.mode === "package" ? (
+            <>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {tierPackages.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => set("packageId", p.id)}
+                    aria-pressed={cfg.packageId === p.id}
+                    className={cn(
+                      "relative rounded-2xl border-[3px] border-black p-4 text-left shadow-[3px_3px_0_0_#000] transition-all hover:-translate-y-0.5",
+                      cfg.packageId === p.id ? "bg-gradient-to-br from-[#d946ef] to-[#7c3aed] text-white" : "bg-[#150f28] text-[#cdc3ea]",
+                    )}
+                  >
+                    {p.popular ? (
+                      <span className="absolute -top-2.5 right-3">
+                        <Badge tone="lime">Populer</Badge>
+                      </span>
+                    ) : null}
+                    <span className="font-[family-name:var(--font-display)] text-base font-black">{p.label}</span>
+                    <span className="mt-1 block text-xs font-bold opacity-80">{p.storage} GB SSD</span>
+                    <span className="mt-3 block font-[family-name:var(--font-display)] text-xl font-black text-[#c3ff3e]">
+                      {formatIDR(p.price)}
+                      <span className="text-xs font-bold text-[#a99fc8]">/bln</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <p className="mt-4 text-xs leading-relaxed text-[#8d83ad]">
+                Paket {tier.label} dijual dalam konfigurasi tetap dan tidak dapat diracik ulang. Butuh spesifikasi lain?{" "}
+                <Link href="/contact" className="font-bold text-[#c3ff3e] underline">
+                  Hubungi kami
+                </Link>{" "}
+                untuk penawaran khusus.
+              </p>
+            </>
+          ) : (
+            <>
+              <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                <Slider label="CPU" value={cfg.cpu} onChange={(v) => set("cpu", v)} {...LIMITS.cpu} unit="vCore" hint={tier.cpuShort} />
+                <Slider label="RAM" value={cfg.ram} onChange={(v) => set("ram", v)} {...LIMITS.ram} unit="GB" hint="DDR4 ECC" />
+                <Slider
+                  label="Penyimpanan"
+                  value={cfg.storage}
+                  onChange={(v) => set("storage", v)}
+                  {...LIMITS.storage}
+                  unit="GB"
+                  hint="SSD enterprise"
+                />
+              </div>
+              <p className="mt-4 text-xs leading-relaxed text-[#8d83ad]">
+                Paket Low bebas Anda racik hingga {LIMITS.cpu.max} core dan {LIMITS.ram.max} GB RAM. Bandwidth tidak
+                dibatasi kuota — berlaku kebijakan pemakaian wajar sesuai Acceptable Use Policy.
+              </p>
+            </>
+          )}
         </Card>
 
         {/* Software */}
@@ -595,10 +690,31 @@ export function ServerBuilder({ formula, regions, whatsapp }: Props) {
               </p>
             ) : null}
 
-            <div className="mt-5 space-y-2">
-              <Button type="button" className="w-full" size="lg" onClick={submit} disabled={submitting}>
+            <div className="mt-5 rounded-2xl border-[3px] border-[#fbbf24] bg-[#fbbf24]/10 p-4">
+              <p className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#fbbf24]">
+                <AlertTriangle className="h-4 w-4 shrink-0" />
+                Pembelian bersifat final
+              </p>
+              <p className="mt-2 text-[11px] leading-relaxed text-[#e8c976]">
+                Pastikan spesifikasi di atas sudah benar sebelum memesan. Tidak ada refund untuk salah pilih maupun
+                berubah pikiran. Kompensasi hanya diberikan bila kegagalan berasal dari pihak kami.{" "}
+                <Link href="/contact" className="font-black underline">
+                  Konsultasi gratis dulu
+                </Link>
+                .
+              </p>
+            </div>
+
+            <div className="mt-4 space-y-2">
+              <Button
+                type="button"
+                className="w-full"
+                size="lg"
+                onClick={submit}
+                disabled={submitting || tierOngoing}
+              >
                 {submitting ? <Loader2 className="h-5 w-5 animate-spin" /> : <MessageCircle className="h-5 w-5" />}
-                Pesan via WhatsApp
+                {tierOngoing ? "Paket Belum Tersedia" : "Pesan via WhatsApp"}
               </Button>
               <div className="grid grid-cols-2 gap-2">
                 <Button type="button" variant="secondary" size="sm" onClick={saveConfig}>

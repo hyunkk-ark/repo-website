@@ -46,7 +46,7 @@ curl -X POST https://wangstore.id/api/orders \
     "notes": "Butuh bantuan migrasi dunia",
     "coupon": "WANG10",
     "config": {
-      "cpu": 4, "ram": 8, "ssd": 40, "nvme": 0, "hdd": 0, "bandwidth": 5,
+      "tier": "high", "packageId": "high-4c8g", "cpu": 4, "ram": 8, "storage": 50,
       "os": "Ubuntu 24.04 LTS", "java": "Java 21", "mcVersion": "1.21.4",
       "software": "paper", "panel": "pterodactyl", "region": "id",
       "dedicatedIp": false, "extraPorts": 0, "backup": true,
@@ -62,7 +62,9 @@ curl -X POST https://wangstore.id/api/orders \
 
 Harga selalu dihitung ulang di server. Nilai harga apa pun yang dikirim klien diabaikan.
 
-Kode kesalahan: `422` validasi gagal atau region tidak tersedia · `429` batas laju terlampaui · `503` mode maintenance aktif.
+Kode kesalahan: `409` kelas prosesor berstatus *ongoing* dan belum dapat dipesan · `422` validasi gagal, region tidak tersedia, atau `packageId` tidak dikenal · `429` batas laju terlampaui · `503` mode maintenance aktif.
+
+Untuk kelas prosesor bermode paket (`high`), nilai `cpu`, `ram`, dan `storage` selalu diambil dari katalog paket — nilai yang dikirim klien diabaikan. Pada kelas bermode racik (`low`), nilai di luar batas dipangkas otomatis ke `LIMITS`.
 
 ### `GET /api/orders?email=<email>`
 

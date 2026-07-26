@@ -29,14 +29,14 @@ const SERVICES = [
   {
     icon: Terminal,
     title: "VPS",
-    desc: "Root akses penuh di atas vCPU dedicated dan NVMe Gen4 untuk bot, web app, database, atau panel.",
+    desc: "Root akses penuh di atas vCPU dedicated dan penyimpanan SSD untuk bot, web app, database, atau panel.",
     points: ["Ubuntu, Debian, Alma, Rocky, Windows", "Snapshot & rebuild instan", "IPv4 dedicated opsional"],
   },
   {
     icon: HardDrive,
     title: "Dedicated Server",
-    desc: "Bare-metal Ryzen dan EPYC tanpa tetangga, dikonfigurasi sesuai beban kerja produksi Anda.",
-    points: ["Hardware eksklusif", "IPMI & remote hands", "Uplink hingga 40 Gbps"],
+    desc: "Bare-metal Xeon dan Ryzen tanpa tetangga, dikonfigurasi sesuai beban kerja produksi Anda.",
+    points: ["Hardware eksklusif", "IPMI & remote hands", "Jaringan tanpa kuota"],
   },
   {
     icon: Layers,
@@ -47,16 +47,16 @@ const SERVICES = [
 ];
 
 const WHY = [
-  { icon: Cpu, title: "CPU frekuensi tinggi", desc: "Ryzen 9 & EPYC dengan boost hingga 5,7 GHz — kunci TPS stabil untuk Minecraft." },
+  { icon: Cpu, title: "Tiga kelas prosesor", desc: "Xeon E5-2690 v4, Xeon Gold 6138, dan Ryzen 9 9950X — pilih sesuai target TPS dan anggaran." },
   { icon: ShieldCheck, title: "Proteksi berlapis", desc: "Scrubbing upstream, WAF edge, rate limiting Nginx, dan Fail2Ban aktif di semua node." },
   { icon: Globe2, title: "5 region global", desc: "Indonesia, Singapura, Jepang, Jerman, dan Amerika Serikat dengan rute latensi rendah." },
-  { icon: Wrench, title: "Bebas racik", desc: "Tidak ada paket kaku. Bayar tepat sesuai core, RAM, dan storage yang Anda pakai." },
+  { icon: Wrench, title: "Bebas racik", desc: "Paket Low bebas diracik — bayar tepat sesuai core, RAM, dan penyimpanan yang Anda pakai." },
   { icon: LifeBuoy, title: "Support manusia 24/7", desc: "Tim teknis nyata di WhatsApp, Discord, dan tiket — rata-rata respons di bawah 10 menit." },
   { icon: Rocket, title: "Aktif dalam menit", desc: "Provisioning otomatis: server hidup rata-rata 3–10 menit setelah pembayaran terkonfirmasi." },
 ];
 
 const STEPS = [
-  { n: "01", title: "Racik spesifikasi", desc: "Atur CPU, RAM, storage, software, panel, dan region di Server Builder. Harga dan estimasi performa berubah realtime." },
+  { n: "01", title: "Pilih kelas prosesor", desc: "Tentukan paket Low yang bebas diracik atau paket High bertenaga Ryzen 9, lalu atur software, panel, dan region. Harga dan estimasi performa berubah realtime." },
   { n: "02", title: "Kirim detail", desc: "Isi nama, WhatsApp, email, nama server, dan kupon bila ada. Ringkasan pesanan tersusun otomatis." },
   { n: "03", title: "Konfirmasi via WhatsApp", desc: "Pesan pesanan terkirim rapi ke tim kami. Pilih metode bayar, konfirmasi, selesai." },
   { n: "04", title: "Main", desc: "Kredensial panel dikirim ke email. Undang pemain dan pantau performa dari dashboard." },
@@ -64,7 +64,7 @@ const STEPS = [
 
 const MARQUEE = [
   "Paper", "Purpur", "Fabric", "Forge", "NeoForge", "Velocity", "Waterfall", "Pterodactyl", "Reviactyl",
-  "NVMe Gen4", "DDR5 ECC", "Anti-DDoS", "Backup Harian", "Uptime 99.9%",
+  "Xeon E5-2690 v4", "Ryzen 9 9950X", "SSD Enterprise", "Anti-DDoS", "Backup Harian", "Uptime 99.9%",
 ];
 
 export default async function HomePage() {

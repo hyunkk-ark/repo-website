@@ -9,7 +9,7 @@ import { Particles } from "./particles";
 const HIGHLIGHTS = [
   { icon: Gauge, label: "20 TPS stabil" },
   { icon: ShieldCheck, label: "Anti-DDoS L3/L4/L7" },
-  { icon: Server, label: "NVMe Gen4 RAID-10" },
+  { icon: Server, label: "Xeon E5 & Ryzen 9" },
   { icon: Zap, label: "Aktif < 10 menit" },
 ];
 

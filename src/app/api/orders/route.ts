@@ -1,7 +1,16 @@
 import type { NextRequest } from "next/server";
 import { assertSameOrigin, fail, handleError, limited, ok, parseJson } from "@/lib/api";
 import { id, read, write } from "@/lib/db";
-import { computeQuote, formatIDR, normalizeConfig, CYCLES, PANELS, SOFTWARES } from "@/lib/pricing";
+import {
+  computeQuote,
+  formatIDR,
+  getPackage,
+  getTier,
+  normalizeConfig,
+  CYCLES,
+  PANELS,
+  SOFTWARES,
+} from "@/lib/pricing";
 import { orderSchema } from "@/lib/validation";
 import { getSession } from "@/lib/auth";
 import type { Order } from "@/lib/types";
@@ -13,6 +22,7 @@ function buildWhatsAppMessage(order: Order, monthly: number, cycleLabel: string)
   const c = order.config;
   const software = SOFTWARES.find((s) => s.id === c.software)?.label ?? String(c.software);
   const panel = PANELS.find((p) => p.id === c.panel)?.label ?? String(c.panel);
+  const tier = getTier(String(c.tier));
 
   return [
     "*PESANAN WANGSTORE*",
@@ -24,12 +34,10 @@ function buildWhatsAppMessage(order: Order, monthly: number, cycleLabel: string)
     `Nama Server : ${order.serverName}`,
     "",
     "*SPESIFIKASI*",
+    `Paket       : ${tier.label} — ${tier.cpuName}`,
     `CPU         : ${c.cpu} vCore`,
     `RAM         : ${c.ram} GB`,
-    `SSD         : ${c.ssd} GB`,
-    c.nvme ? `NVMe        : ${c.nvme} GB` : "",
-    c.hdd ? `HDD         : ${c.hdd} GB` : "",
-    `Bandwidth   : ${c.bandwidth} TB`,
+    `Penyimpanan : ${c.storage} GB`,
     `Region      : ${c.region}`,
     `OS          : ${c.os}`,
     `Software    : ${software}`,
@@ -53,6 +61,11 @@ function buildWhatsAppMessage(order: Order, monthly: number, cycleLabel: string)
     "",
     order.notes ? `Catatan: ${order.notes}` : "",
     "",
+    "*PERSETUJUAN*",
+    "Saya telah membaca dan menyetujui Terms of Service serta Refund Policy WangStore,",
+    "termasuk bahwa pembelian ini bersifat final dan tidak dapat dikembalikan.",
+    "Kompensasi hanya berlaku bila kegagalan berasal dari pihak WangStore.",
+    "",
     "Mohon konfirmasi metode pembayaran. Terima kasih!",
   ]
     .filter(Boolean)
@@ -73,6 +86,29 @@ export async function POST(req: NextRequest) {
     }
 
     const config = normalizeConfig(body.config as never);
+
+    // Penjagaan tier di sisi server. Tanpa ini, pesanan tier yang belum rilis
+    // lolos tanpa harga paket dan menghasilkan total Rp0 — pembatasan di UI
+    // saja tidak cukup karena payload bisa dikirim langsung ke API.
+    const tier = getTier(config.tier);
+    if (tier.status === "ongoing") {
+      return fail(
+        `Paket ${tier.label} (${tier.cpuName}) belum tersedia untuk dipesan karena node masih dalam penyiapan. Silakan pilih paket Low atau High, atau hubungi kami untuk masuk daftar tunggu.`,
+        409,
+      );
+    }
+    // `normalizeConfig` sengaja jatuh ke paket pertama bila `packageId` kosong
+    // (nilai default). Namun id yang terisi tetapi tidak dikenal menandakan
+    // payload keliru atau dimanipulasi, sehingga ditolak alih-alih diam-diam
+    // diganti dengan paket lain berharga berbeda.
+    const requestedPackageId = String(body.config.packageId ?? "");
+    if (tier.mode === "package" && requestedPackageId && !getPackage(requestedPackageId)) {
+      return fail(`Paket "${requestedPackageId}" tidak tersedia pada tier ${tier.label}.`, 422);
+    }
+    if (tier.mode === "package" && !getPackage(config.packageId)) {
+      return fail(`Tier ${tier.label} belum memiliki katalog paket yang dapat dipesan.`, 422);
+    }
+
     const region = db.regions.find((r) => r.id === config.region && r.enabled);
     if (!region) return fail("Region tidak tersedia.", 422);
 

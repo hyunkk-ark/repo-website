@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const REASONS = [
   { icon: Rocket, title: "Performa terukur", desc: "Kami publikasikan estimasi TPS dan kapasitas pemain sebelum Anda membayar, bukan janji kosong." },
   { icon: HeartHandshake, title: "Dukungan nyata", desc: "Tim teknis, bukan bot. Rata-rata respons di bawah 10 menit sepanjang hari." },
-  { icon: Cpu, title: "Hardware terbaru", desc: "Ryzen 9 dan EPYC generasi terkini dengan NVMe Gen4 dan DDR5 ECC." },
+  { icon: Cpu, title: "Tiga kelas prosesor", desc: "Xeon E5-2690 v4 untuk paket Low, Xeon Gold 6138 yang sedang disiapkan, dan Ryzen 9 9950X untuk paket High." },
   { icon: Compass, title: "Transparansi penuh", desc: "Status node, riwayat insiden, dan kredit SLA terbuka untuk semua pelanggan." },
 ];
 

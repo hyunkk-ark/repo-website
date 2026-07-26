@@ -26,7 +26,7 @@ if docker compose -f docker/docker-compose.yml ps --quiet 2>/dev/null | grep -q 
   docker compose -f docker/docker-compose.yml --env-file .env up -d --build
 else
   log "Installing dependencies"
-  npm ci --omit=dev --no-audit --no-fund
+  npm ci --include=dev --include=optional --no-audit --no-fund
   log "Building"
   npm run build
   if require_cmd pm2; then
@@ -45,7 +45,7 @@ else
   if docker compose -f docker/docker-compose.yml ps --quiet 2>/dev/null | grep -q .; then
     docker compose -f docker/docker-compose.yml --env-file .env up -d --build
   else
-    npm ci --omit=dev --no-audit --no-fund && npm run build
+    npm ci --include=dev --include=optional --no-audit --no-fund && npm run build
     require_cmd pm2 && pm2 reload ecosystem.config.js --update-env
   fi
   die "Rolled back to the previous revision"

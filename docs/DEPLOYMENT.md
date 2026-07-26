@@ -53,7 +53,7 @@ docker compose -f docker/docker-compose.yml up -d --build # bangun ulang
 ## Deployment Bare-Metal dengan PM2
 
 ```bash
-npm ci
+npm ci --include=optional
 npm run build
 pm2 start ecosystem.config.js
 pm2 save

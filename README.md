@@ -42,7 +42,7 @@ Platform hosting produksi untuk **Minecraft Hosting**, **VPS**, **Dedicated Serv
 
 WangStore adalah aplikasi web lengkap — bukan template atau mockup. Setiap halaman berisi konten nyata, setiap tombol terhubung ke API yang berfungsi, dan seluruh isi situs dapat disunting dari dashboard tanpa menyentuh kode.
 
-Aplikasi berjalan langsung setelah `npm install && npm run dev`, tanpa memerlukan database eksternal: datastore JSON ber-antrean tulis (`src/lib/db.ts`) melakukan seeding otomatis saat pertama kali dijalankan. Untuk deployment berskala, tersedia skema PostgreSQL yang identik (`database/schema.sql`) beserta stack Docker berisi PostgreSQL, Redis, dan Nginx.
+Aplikasi berjalan langsung setelah `npm ci --include=optional && npm run dev`, tanpa memerlukan database eksternal: datastore JSON ber-antrean tulis (`src/lib/db.ts`) melakukan seeding otomatis saat pertama kali dijalankan. Untuk deployment berskala, tersedia skema PostgreSQL yang identik (`database/schema.sql`) beserta stack Docker berisi PostgreSQL, Redis, dan Nginx.
 
 **Halaman publik:** Home · About · Infrastructure · Server Builder · Features · Why WangStore · FAQ · Testimonials · Blog · Knowledge Base · Status · Contact · Terms · Privacy · Refund · SLA · Acceptable Use · Cookie Policy
 
@@ -144,10 +144,12 @@ Opsi: `--docker` · `--bare` · `--domain <domain>` · `--email <email>` · `--s
 ## Pengembangan Lokal
 
 ```bash
-npm install
+npm ci --include=optional
 cp .env.example .env      # opsional untuk pengembangan
 npm run dev               # http://localhost:3000
 ```
+
+> Jika checkout lama menampilkan `Cannot find native binding` dari Tailwind, buat ulang dependensi dengan `rm -rf node_modules .next && npm ci --include=optional`. Jangan gunakan `--omit=optional`; `package-lock.json` sudah mengunci binary Oxide untuk tiap platform sehingga tidak perlu dihapus.
 
 Perintah lain:
 
@@ -343,7 +345,7 @@ Menjalankan empat layanan dengan healthcheck dan volume persisten: aplikasi (sta
 ### Bare-metal dengan PM2
 
 ```bash
-npm ci && npm run build
+npm ci --include=optional && npm run build
 pm2 start ecosystem.config.js && pm2 save
 ```
 

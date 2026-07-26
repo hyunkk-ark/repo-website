@@ -11,7 +11,7 @@ Bersikaplah profesional dan hormat. Diskusi teknis boleh tajam, serangan pribadi
 ```bash
 git clone https://github.com/hyunkk-ark/repo-website.git wangstore
 cd wangstore
-npm install
+npm ci --include=optional
 npm run dev
 ```
 

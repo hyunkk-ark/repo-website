@@ -133,7 +133,7 @@ if [[ "$MODE" == "bare" ]]; then
   fi
 
   log "Installing Node dependencies"
-  npm ci --omit=dev --no-audit --no-fund || npm install --no-audit --no-fund
+  npm ci --include=dev --include=optional --no-audit --no-fund || npm install --include=optional --no-audit --no-fund
   log "Building the application"
   npm run build
 
